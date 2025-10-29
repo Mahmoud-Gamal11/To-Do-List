@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyDay Web - Important</title>
+    <link rel="stylesheet" href="my-day.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="sidebar">
+            <h1>MyDay Web</h1>
+            <nav>
+                <ul>
+                    <li id="index"><i class="fa-solid fa-house"></i> My Day</li>
+                    <li id="important" class="active"><i class="fa-regular fa-star"></i> Important</li>
+                    <li id="planned"><i class="fa-regular fa-calendar"></i> Planned</li>
+                    <li id="all-tasks"><i class="fa-regular fa-square-check"></i> All Tasks</li>
+                </ul>
+            </nav>
+        </header>
+        <main class="main-content">
+            <div class="view-header">
+                <div class="view-title">
+                    <img class="view-icon" src="images/important.png" alt="">
+                    <h2>Important</h2>
+                    <p class="view-subtitle"></p>
+                </div>
+                <button class="add-task-btn">+ Add Task</button>
+            </div>
+            <div class="task-list"></div>
+        </main>
+    </div>
+    <div class="modal" id="add-task-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add New Task</h3>
+            <p>Create a new task with details like priority, tags, and due date</p>
+            <form id="task-form">
+                <label for="title">Title *</label>
+                <input type="text" id="title" placeholder="What do you want to do?" required>
+                <label for="description">Description</label>
+                <textarea id="description" placeholder="Add more details..."></textarea>
+                <label for="due-date">Due Date</label>
+                <input type="date" id="due-date">
+                <p>Pick a date or choose Today / Tomorrow</p>
+                <div class="quick-dates">
+                    <button type="button" data-date="today">Today</button>
+                    <button type="button" data-date="tomorrow">Tomorrow</button>
+                </div>
+                <label>Priority</label>
+                <div class="priority-options">
+                    <button type="button" data-priority="low">Low</button>
+                    <button type="button" data-priority="medium" class="active">Medium</button>
+                    <button type="button" data-priority="high">High</button>
+                </div>
+                <label for="tags">Tags</label>
+                <input type="text" id="tags" placeholder="Add tags... Press Enter to add tag. Max 6 tags.">
+                <div class="tag-list"></div>
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                </select>
+                <label for="status">Status</label>
+                <select id="status">
+                    <option value="to-do">To Do</option>
+                </select>
+                <div class="modal-buttons">
+                    <button type="submit" class="add-btn">Add Task</button>
+                    <button type="button" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="important.js"></script>
+</body>
+
+</html>
